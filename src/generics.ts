@@ -46,3 +46,14 @@ export function groupRecipesByCategory(
 ): Record<string, Recipe[]> {
   return groupBy(recipes, (recipe) => recipe.category);
 }
+export function filterBy<T>(
+  items: T[],
+  predicate: (item: T) => boolean
+): T[] {
+  return items.filter(predicate);
+}
+
+export function filterFavoriteRecipes(recipes: Recipe[]): Recipe[] {
+  return filterBy(recipes, (recipe) => recipe.favorite);
+}
+
