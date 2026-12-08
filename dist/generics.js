@@ -20,3 +20,9 @@ export function groupBy(items, getKey) {
 export function groupRecipesByCategory(recipes) {
     return groupBy(recipes, (recipe) => recipe.category);
 }
+export function filterBy(items, predicate) {
+    return items.filter(predicate);
+}
+export function filterFavoriteRecipes(recipes) {
+    return filterBy(recipes, (recipe) => recipe.favorite);
+}

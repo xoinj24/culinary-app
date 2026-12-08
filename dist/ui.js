@@ -25,11 +25,33 @@ export const recipeList = requireElement("#recipe-list");
 export const formMessage = requireElement("#form-message");
 export const resultsCount = requireElement("#results-count");
 export const retryButton = requireElement("#retry-button");
+export const pagination = requireElement("#pagination");
+export const prevPageButton = requireElement("#prev-page");
+export const nextPageButton = requireElement("#next-page");
+export const pageInfo = requireElement("#page-info");
+export const recentRecipesContainer = requireElement("#recent-recipes");
 export function renderMessage(text) {
     recipeList.innerHTML = "";
     const p = document.createElement("p");
     p.textContent = text;
     recipeList.append(p);
+}
+export function renderRecentRecipes(recipes) {
+    recentRecipesContainer.replaceChildren();
+    if (recipes.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "Вы пока не открывали рецепты.";
+        recentRecipesContainer.append(message);
+        return;
+    }
+    for (const recipe of recipes) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.action = "details";
+        button.dataset.id = recipe.id;
+        button.textContent = recipe.title;
+        recentRecipesContainer.append(button);
+    }
 }
 export function renderRecipes(recipes) {
     recipeList.replaceChildren();
@@ -56,6 +78,11 @@ export function renderRecipes(recipes) {
         favoriteButton.dataset.action = "favorite";
         favoriteButton.dataset.id = recipe.id;
         favoriteButton.textContent = recipe.favorite ? "★ Убрать из избранного" : "☆ В избранное";
+        const detailsButton = document.createElement("button");
+        detailsButton.type = "button";
+        detailsButton.dataset.action = "details";
+        detailsButton.dataset.id = recipe.id;
+        detailsButton.textContent = "Подробнее";
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.dataset.action = "edit";
@@ -66,7 +93,7 @@ export function renderRecipes(recipes) {
         deleteButton.dataset.action = "delete";
         deleteButton.dataset.id = recipe.id;
         deleteButton.textContent = "Удалить";
-        card.append(title, meta, ingredients, instructions, favoriteButton, editButton, deleteButton);
+        card.append(title, meta, ingredients, instructions, favoriteButton, detailsButton, editButton, deleteButton);
         recipeList.append(card);
     }
 }

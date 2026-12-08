@@ -83,3 +83,15 @@ textarea, input:not([type="checkbox"]), select {
     background: #ffe6e6;
     border-color: #ffb3b3;
 }
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

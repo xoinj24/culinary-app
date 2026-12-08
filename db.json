@@ -43,6 +43,54 @@
       ],
       "instructions": "Взбить яйца с сахаром, добавить муку и яблоки, выпекать при 180°C.",
       "favorite": false
+    },
+    {
+      "title": "dfg",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "dfbg"
+      ],
+      "instructions": "csdvfbgnh",
+      "favorite": false,
+      "id": "J-SnE3L"
+    },
+    {
+      "title": "asfdgbn",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "sadvfbgn"
+      ],
+      "instructions": "sadfgbnhjmh",
+      "favorite": false,
+      "id": "DBDqSTs"
+    },
+    {
+      "title": "bcgnfh",
+      "category": "Завтрак",
+      "servings": 2,
+      "cookingTime": 20,
+      "ingredients": [
+        "fdgbnjmh"
+      ],
+      "instructions": "fdgnhjmh",
+      "favorite": false,
+      "id": "hHCFK3m"
+    },
+    {
+      "title": "dgfnmj",
+      "category": "Завтрак",
+      "servings": 3,
+      "cookingTime": 20,
+      "ingredients": [
+        "fdgnhmj"
+      ],
+      "instructions": "fdgnhjm",
+      "favorite": false,
+      "id": "5RYspm2"
     }
   ]
 }
