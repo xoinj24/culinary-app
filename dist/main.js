@@ -1,3 +1,4 @@
+import { initAuth } from "./auth.js";
 import { createRecipeOnServer, deleteRecipeOnServer, fetchRecipes, setFavorite, updateRecipeOnServer, } from "./api.js";
 import { isCategory } from "./parse.js";
 import { assertNever, errorMessage } from "./state.js";
@@ -300,4 +301,6 @@ async function init() {
         setState({ status: "error", message: errorMessage(error) });
     }
 }
-void init();
+initAuth(() => {
+    void init();
+});
